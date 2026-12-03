@@ -1,0 +1,114 @@
+#! /usr/local/bin/vvp-gcc
+:ivl_version "14.0 (devel)" "(s20260301-1318-g8b25229ed)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/local/lib/ivl-gcc/system.vpi";
+:vpi_module "/usr/local/lib/ivl-gcc/vhdl_sys.vpi";
+:vpi_module "/usr/local/lib/ivl-gcc/vhdl_textio.vpi";
+:vpi_module "/usr/local/lib/ivl-gcc/v2005_math.vpi";
+:vpi_module "/usr/local/lib/ivl-gcc/va_math.vpi";
+:vpi_module "/usr/local/lib/ivl-gcc/v2009.vpi";
+S_0x14a704f10 .scope package, "$unit" "$unit" 2 1;
+ .timescale -9 -12;
+S_0x14a708ef0 .scope module, "ca_code_gen" "ca_code_gen" 3 2;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "reset";
+    .port_info 2 /INPUT 1 "chip_enable";
+    .port_info 3 /INPUT 4 "tap0";
+    .port_info 4 /INPUT 4 "tap1";
+    .port_info 5 /OUTPUT 1 "ca_chip";
+L_0x14a719050 .functor BUFZ 1, v0x14a7188f0_0, C4<0>, C4<0>, C4<0>;
+v0x14a7070e0_0 .net "ca_chip", L_0x14a719050;  1 drivers
+v0x14a7188f0_0 .var "ca_chip_reg";
+o0x140030070 .functor BUFZ 1, c4<z>; HiZ drive
+v0x14a7189b0_0 .net "chip_enable", o0x140030070;  0 drivers
+o0x1400300a0 .functor BUFZ 1, c4<z>; HiZ drive
+v0x14a718a60_0 .net "clk", o0x1400300a0;  0 drivers
+v0x14a718b20_0 .var "g1", 9 0;
+v0x14a718c30_0 .var "g2", 9 0;
+o0x140030130 .functor BUFZ 1, c4<z>; HiZ drive
+v0x14a718d00_0 .net "reset", o0x140030130;  0 drivers
+o0x140030160 .functor BUFZ 4, c4<zzzz>; HiZ drive
+v0x14a718dc0_0 .net "tap0", 3 0, o0x140030160;  0 drivers
+o0x140030190 .functor BUFZ 4, c4<zzzz>; HiZ drive
+v0x14a718e90_0 .net "tap1", 3 0, o0x140030190;  0 drivers
+E_0x14a708330 .event posedge, v0x14a718a60_0;
+    .scope S_0x14a708ef0;
+T_0 ;
+    %pushi/vec4 1023, 0, 10;
+    %store/vec4 v0x14a718b20_0, 0, 10;
+    %pushi/vec4 1023, 0, 10;
+    %store/vec4 v0x14a718c30_0, 0, 10;
+    %end;
+    .thread T_0, $init;
+    .scope S_0x14a708ef0;
+T_1 ;
+    %wait E_0x14a708330;
+    %load/vec4 v0x14a718d00_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %pushi/vec4 1023, 0, 10;
+    %assign/vec4 v0x14a718b20_0, 0;
+    %pushi/vec4 1023, 0, 10;
+    %assign/vec4 v0x14a718c30_0, 0;
+    %jmp T_1.1;
+T_1.0 ;
+    %load/vec4 v0x14a7189b0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.2, 8;
+    %load/vec4 v0x14a718b20_0;
+    %parti/s 1, 9, 5;
+    %load/vec4 v0x14a718c30_0;
+    %load/vec4 v0x14a718dc0_0;
+    %pad/u 32;
+    %subi 1, 0, 32;
+    %part/u 1;
+    %xor;
+    %load/vec4 v0x14a718c30_0;
+    %load/vec4 v0x14a718e90_0;
+    %pad/u 32;
+    %subi 1, 0, 32;
+    %part/u 1;
+    %xor;
+    %assign/vec4 v0x14a7188f0_0, 0;
+    %load/vec4 v0x14a718b20_0;
+    %parti/s 9, 0, 2;
+    %load/vec4 v0x14a718b20_0;
+    %parti/s 1, 2, 3;
+    %load/vec4 v0x14a718b20_0;
+    %parti/s 1, 9, 5;
+    %xor;
+    %concat/vec4; draw_concat_vec4
+    %assign/vec4 v0x14a718b20_0, 0;
+    %load/vec4 v0x14a718c30_0;
+    %parti/s 9, 0, 2;
+    %load/vec4 v0x14a718c30_0;
+    %parti/s 1, 1, 2;
+    %load/vec4 v0x14a718c30_0;
+    %parti/s 1, 2, 3;
+    %xor;
+    %load/vec4 v0x14a718c30_0;
+    %parti/s 1, 5, 4;
+    %xor;
+    %load/vec4 v0x14a718c30_0;
+    %parti/s 1, 7, 4;
+    %xor;
+    %load/vec4 v0x14a718c30_0;
+    %parti/s 1, 8, 5;
+    %xor;
+    %load/vec4 v0x14a718c30_0;
+    %parti/s 1, 9, 5;
+    %xor;
+    %concat/vec4; draw_concat_vec4
+    %assign/vec4 v0x14a718c30_0, 0;
+T_1.2 ;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "-";
+    "/Users/xiaotongxiong/gnss_project_dev_scripts/verilog_testbench_scripts/../verilog_scripts/ca_code_gen.v";

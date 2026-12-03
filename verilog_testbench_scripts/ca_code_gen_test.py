@@ -31,9 +31,10 @@ async def ca_code_gen_test(dut):
         actual = 0
         dut.chip_enable.value = 1
 
+        await RisingEdge(dut.clk)
+        
         for i in range(1023):
             await RisingEdge(dut.clk)
-            await Timer(1, unit="ns")
             actual = (actual << 1) | int(dut.ca_chip.value)
 
         assert actual == expected, (
