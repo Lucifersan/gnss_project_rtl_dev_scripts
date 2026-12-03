@@ -9,9 +9,13 @@ val spinalIdslPlugin = compilerPlugin("com.github.spinalhdl" %% "spinalhdl-idsl-
 
 lazy val projectname = (project in file("."))
   .settings(
-    name := "myproject", 
-    Compile / scalaSource := baseDirectory.value / "hw" / "spinal",
+    name := "gps_rtl", 
+    Compile / scalaSource := baseDirectory.value / "hw" / "spinal" / "gps_rtl",
     libraryDependencies ++= Seq(spinalCore, spinalLib, spinalIdslPlugin)
   )
 
 fork := true
+
+javaOptions ++= Seq(
+  "--enable-native-access=ALL-UNNAMED"
+)

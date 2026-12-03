@@ -1,4 +1,4 @@
-package projectname
+package gps_rtl
 
 import spinal.core._
 

@@ -25,3 +25,7 @@ Other things to install:
 - <https://steveicarus.github.io/iverilog/usage/installation.html>
   - (make sure you add the symlinks iverilog and vvp to /bin to alias the actual commands)
 - <https://spinalhdl.github.io/SpinalDoc-RTD/master/SpinalHDL/Getting%20Started/Install%20and%20setup.html>
+
+To build various things:
+
+- spinalhdl to verilog: `(cd gps_spinal_rtl && sbt "runMain gps_rtl.MyTopLevelVerilog")`

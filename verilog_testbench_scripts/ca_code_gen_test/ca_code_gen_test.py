@@ -5,7 +5,7 @@ from cocotb.triggers import RisingEdge, Timer
 import sys
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parent.parent))
+sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
 from sim_scripts import prn_generation as prn
 

@@ -1,2 +1,4 @@
 numpy==2.5.5     # ???
 cocotb~=2.1 
+cocotb_bus~=0.3.0
+cocotbext-axi~=0.1.28
