@@ -5,7 +5,7 @@
 
 import numpy as np
 
-from . import prn_generation as prn_gen
+import prn_generation as prn_gen
 
 def sample(sv, sample_rate, length, offset_phase = 0, offset_samples = 0):
     """Discrete sample a PRN for a satellite"""
@@ -54,7 +54,14 @@ def generate_gps(
 
     code = sample(sv, f_s, block, code_phase, sample_phase)
     num_bits = int(np.ceil(n / block))
-    bits = np.random.choice([-1, 1], size=num_bits)
+    print(num_bits, n * 50 / f_s)
+    # https://github.com/hirokawa/cssrlib-data/blob/8259fea7bc28fab064911de844741bb54fe5ceb1/data/doy2025-233/233h_gpscnav.txt
+    test_nav_hex = "8b5e178b41f26979b48b034700342001ff81ff20024f60094c3c4b890000000000000776b908b5e178b41f26979b48b034700342001ff81ff20024f60094c3c4b890000000000000776b908b5ca78b492985f27e6d008aaadffd3512ec4800ba3e9037069816b6ffaa30c5bbba08460678b5cb78b526d1aae40d38a08f71effc5afa8dffec00d3fff98402f0f200393fffb380ddc2c38b5ca78b512985f27e6d008aaadffd3512ec4800ba3e9037069816b6ffaa30c5bbba0434dff0" # 300 hex chars
+    test_nav_bytes = np.frombuffer(bytes.fromhex(test_nav_hex), dtype=np.uint8)
+    test_nav_bits = np.unpackbits(test_nav_bytes)[:-4]
+    # replace with real data
+    bits = np.resize(test_nav_bits, num_bits)
+    bits = [-1 if bit == 0 else 1 for bit in bits]
 
     samples = np.zeros(n, dtype=np.complex64)
 
