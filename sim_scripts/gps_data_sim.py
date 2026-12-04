@@ -92,8 +92,7 @@ def generate_gps(
     return samples.astype(np.complex64)
 
 def main():
-    # ??
-    print("hi")
+    print(generate_gps(1024 * 1000, 64, 1, doppler=1.0))
 
 if __name__ == "__main__":
     main()

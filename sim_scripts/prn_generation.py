@@ -84,32 +84,9 @@ def generate_ca_codes(prn):
 
 # using two-tap method
 def generate_ca_codes_array(prn):
-    g1 = 0b11111_11111
-    g2 = 0b11111_11111
-    ca_code = 0b0
-    
-    t0 = TWO_TAP[prn-1].T0
-    t1 = TWO_TAP[prn-1].T1
-
-    for _ in range(1023):
-        # chip = get_bit(g1, 9) ^ get_bit(g2, t0 - 1) ^ get_bit(g2, t1 - 1)
-        chip = g1[9] ^ g2[t0 - 1] ^ g2[t1 - 1]
-        ca_code = (ca_code << 1) + chip
-
-        g1_feedback = g1[2] ^ g1[9]
-        # g1_feedback = get_bit(g1, 2) ^ get_bit(g1, 9)
-        g2_feedback = g2[1] ^ g2[2] ^ g2[5] ^ g2[7] ^ g2[8] ^ g2[9]
-        # g2_feedback = (get_bit(g2, 1) ^ get_bit(g2, 2) ^ 
-        #                get_bit(g2, 5) ^ get_bit(g2, 7) ^ 
-        #                get_bit(g2, 8) ^ get_bit(g2, 9))
-
-        # g1 = (g1_feedback << 9) | get_bit(g1, 0, 9) & 0x3FF #g1[:9] 
-        # g2 = (g2_feedback << 9) | get_bit(g2, 0, 9)& 0x3FF#g2[:9]
-        g1 = (g1_feedback << 9) | (g1 >> 1) & 0x3FF
-        g2 = (g2_feedback << 9) | (g1 >> 1) & 0x3FF
-
-    return [-1 if x == 0 else 1 for x in ca_code]
-
+    ca_code = generate_ca_codes(prn)
+    bits = [(ca_code >> shift) & 1 for shift in reversed(range(1023))]
+    return [-1 if bit == 0 else 1 for bit in bits]
 
 # test with other method
 def generate_ca_code_delay(prn):
