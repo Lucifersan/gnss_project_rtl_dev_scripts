@@ -6,7 +6,7 @@ tldr:
 
 - cocotb is used for the verilog testbench
 - iverilog is my chosen rtl simulator (follow their instructions to install)
-- python scripts managed through a requirements.txt and pip3, just run setup.sh
+- python scripts managed through a requirements.txt and pip3, **just run setup.sh**
 - working on setting up spinalhdl so I don't have to manually write data stream bus whatever verilog
 - run `make` in `verilog_testbench_scripts` to run tests for now. will come up with better test structure in the future once
 
